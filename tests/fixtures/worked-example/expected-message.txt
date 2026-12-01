@@ -1,0 +1,7 @@
+feat(auth): lock out login after five failed attempts
+
+Count failed logins per user and raise TooManyAttempts with a
+retry_after value once MAX_ATTEMPTS (5) is reached. Adds a regression
+test for the lockout path.
+
+Refs: #214

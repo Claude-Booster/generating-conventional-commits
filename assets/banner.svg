@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-label="Generating Conventional Commits banner">
+  <title>Generating Conventional Commits</title>
+  <rect width="960" height="240" fill="#0f172a"/>
+  <rect x="0" y="0" width="12" height="240" fill="#22c55e"/>
+  <text x="48" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#f8fafc">Generating Conventional Commits</text>
+  <text x="48" y="136" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#cbd5e1">Staged diff in, reviewable commit message out. Read-only, human-gated.</text>
+  <rect x="48" y="166" width="520" height="40" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="64" y="192" font-family="Consolas, Menlo, monospace" font-size="18" fill="#86efac">feat(auth): lock out login after five failed attempts</text>
+  <text x="600" y="192" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#94a3b8">#engineering #agent-skills #secure-by-default</text>
+</svg>

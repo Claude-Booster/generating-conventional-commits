@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0",
+  "types": {
+    "feat": "A new user-visible capability (SemVer minor)",
+    "fix": "A bug fix (SemVer patch)",
+    "docs": "Documentation only",
+    "style": "Formatting or whitespace, no behavior change",
+    "refactor": "Code change that neither fixes a bug nor adds a feature",
+    "perf": "Performance improvement",
+    "test": "Adding or correcting tests only",
+    "build": "Build system or dependency changes",
+    "ci": "CI configuration and pipelines",
+    "chore": "Maintenance that touches no source or tests",
+    "revert": "Reverts an earlier commit"
+  },
+  "header_regex": "^(?P<type>[a-z]+)(?:\\((?P<scope>[a-z0-9][a-z0-9._/-]*)\\))?(?P<bang>!)?: (?P<subject>\\S.*)$",
+  "footer_regex": "^(?P<token>BREAKING[ -]CHANGE|[A-Za-z][A-Za-z-]*)(?:: | #)(?P<value>\\S.*)$",
+  "limits": {
+    "max_header_length": 72,
+    "max_body_line_length": 100,
+    "max_input_bytes": 2000000
+  },
+  "scope_strip_dirs": ["src", "lib", "app", "packages"],
+  "past_tense_suffixes": ["ed"],
+  "gerund_suffixes": ["ing"],
+  "path_type_hints": [
+    {"id": "docs", "type": "docs", "regex": "(^|/)(docs?/|README|CHANGELOG|LICENSE)|\\.(md|rst|adoc)$"},
+    {"id": "tests", "type": "test", "regex": "(^|/)(tests?|__tests__|spec)/|(_test|\\.test|\\.spec)\\.[a-z]+$|(^|/)test_[^/]+$"},
+    {"id": "ci", "type": "ci", "regex": "^\\.github/workflows/|^\\.gitlab-ci\\.yml$|^Jenkinsfile$|^azure-pipelines\\.yml$"},
+    {"id": "build", "type": "build", "regex": "(^|/)(package(-lock)?\\.json|pnpm-lock\\.yaml|yarn\\.lock|requirements[^/]*\\.txt|pyproject\\.toml|Dockerfile|Makefile|pom\\.xml|build\\.gradle|go\\.(mod|sum)|Cargo\\.(toml|lock))$"}
+  ],
+  "breaking_hints": [
+    {"id": "removed-export", "regex": "^\\s*(export\\s+(default\\s+)?(function|class|const|interface|type)|module\\.exports)"},
+    {"id": "removed-python-api", "regex": "^def [a-z][A-Za-z0-9_]*\\("},
+    {"id": "removed-route", "regex": "^\\s*(@(app|router)\\.(get|post|put|delete|patch)|app\\.(get|post|put|delete|patch)\\()"},
+    {"id": "removed-schema", "regex": "^\\s*(DROP\\s+(TABLE|COLUMN)|ALTER\\s+TABLE\\s+\\S+\\s+DROP)"}
+  ],
+  "secret_patterns": [
+    {"id": "cloud-access-key-id", "regex": "\\b(AKIA|ASIA)[0-9A-Z]{16}\\b"},
+    {"id": "private-key-block", "regex": "-----BEGIN [A-Z ]*PRIVATE KEY-----"},
+    {"id": "code-host-token", "regex": "\\bgh[pousr]_[A-Za-z0-9]{36,}\\b"},
+    {"id": "chat-token", "regex": "\\bxox[abprs]-[A-Za-z0-9-]{10,}"},
+    {"id": "credential-assignment", "regex": "(?i)(api[_-]?key|secret|token|passwd|password)[\"']?\\s*[:=]\\s*[\"'][^\"'\\s]{12,}[\"']"}
+  ]
+}

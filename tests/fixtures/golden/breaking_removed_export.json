@@ -1,0 +1,26 @@
+{
+  "breaking_candidates": [
+    {
+      "file": "lib/api/client.ts",
+      "id": "removed-export"
+    }
+  ],
+  "classes": [
+    "source"
+  ],
+  "file_count": 1,
+  "files": [
+    {
+      "added": 0,
+      "binary": false,
+      "class": "source",
+      "path": "lib/api/client.ts",
+      "removed": 3
+    }
+  ],
+  "mixed_concerns": false,
+  "ok": true,
+  "scope_candidate": "api",
+  "secret_findings": [],
+  "suggested_type": null
+}

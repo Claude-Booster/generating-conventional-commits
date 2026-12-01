@@ -1,0 +1,1 @@
+fix(parser): handle empty input without crashing

@@ -1,0 +1,28 @@
+{
+  "breaking_candidates": [],
+  "classes": [
+    "docs"
+  ],
+  "file_count": 2,
+  "files": [
+    {
+      "added": 1,
+      "binary": false,
+      "class": "docs",
+      "path": "docs/setup.md",
+      "removed": 0
+    },
+    {
+      "added": 1,
+      "binary": false,
+      "class": "docs",
+      "path": "README.md",
+      "removed": 0
+    }
+  ],
+  "mixed_concerns": false,
+  "ok": true,
+  "scope_candidate": null,
+  "secret_findings": [],
+  "suggested_type": "docs"
+}

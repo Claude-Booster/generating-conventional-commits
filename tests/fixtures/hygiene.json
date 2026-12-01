@@ -1,0 +1,24 @@
+{
+  "note": "Each entry is a list of fragments joined at test time, so this file never holds a forbidden literal.",
+  "forbidden_in_docs": [
+    ["curl ", "| ", "sh"],
+    ["curl ", "| ", "bash"],
+    [".", "env"],
+    [".mcp", ".json"],
+    ["<", "!", "--"],
+    ["data", ":", "image"],
+    ["data", ":", "text"]
+  ],
+  "banned_in_script": [
+    ["sub", "process"],
+    ["os", ".", "system"],
+    ["ev", "al("],
+    ["ex", "ec("],
+    ["com", "pile("],
+    ["__im", "port__"],
+    ["pic", "kle"],
+    ["url", "lib"],
+    ["so", "cket"],
+    ["req", "uests"]
+  ]
+}

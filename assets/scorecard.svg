@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Scorecard">
+  <title>Scorecard</title>
+  <rect width="960" height="220" fill="#0f172a"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#f8fafc">
+    <text x="40" y="50" font-size="26" font-weight="700">Scorecard</text>
+    <text x="40" y="110" font-size="48" font-weight="700" fill="#4ade80">45/45</text>
+    <text x="40" y="140" font-size="16" fill="#94a3b8">tests passing</text>
+    <text x="340" y="110" font-size="48" font-weight="700" fill="#4ade80">7</text>
+    <text x="340" y="140" font-size="16" fill="#94a3b8">eval scenarios</text>
+    <text x="560" y="110" font-size="48" font-weight="700" fill="#4ade80">0 / SAFE</text>
+    <text x="560" y="140" font-size="16" fill="#94a3b8">static scan: 0 findings, risk 0</text>
+  </g>
+</svg>

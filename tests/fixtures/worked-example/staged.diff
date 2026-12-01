@@ -1,0 +1,39 @@
+diff --git a/src/auth/login.py b/src/auth/login.py
+index 3b1c2aa..9d4e7f0 100644
+--- a/src/auth/login.py
++++ b/src/auth/login.py
+@@ -10,9 +10,18 @@ from .limits import attempts_for
+
+ def login(user, password, now):
+-    return check_password(user, password)
++    window = attempts_for(user, now)
++    if window.count >= MAX_ATTEMPTS:
++        raise TooManyAttempts(retry_after=window.reset_in(now))
++    ok = check_password(user, password)
++    if not ok:
++        window.record(now)
++    return ok
+diff --git a/src/auth/limits.py b/src/auth/limits.py
+new file mode 100644
+index 0000000..5c0a1de
+--- /dev/null
++++ b/src/auth/limits.py
+@@ -0,0 +1,6 @@
++MAX_ATTEMPTS = 5
++
++
++def attempts_for(user, now):
++    return WINDOWS.setdefault(user, Window(now))
++
+diff --git a/tests/auth/test_login.py b/tests/auth/test_login.py
+index 1a2b3c4..4d5e6f7 100644
+--- a/tests/auth/test_login.py
++++ b/tests/auth/test_login.py
+@@ -20,3 +20,8 @@ def test_login_ok():
+     assert login("ana", "pw", 0)
++
++
++def test_lockout_after_five_failures():
++    for _ in range(5):
++        login("ana", "bad", 0)
++    assert raises(TooManyAttempts, login, "ana", "pw", 1)

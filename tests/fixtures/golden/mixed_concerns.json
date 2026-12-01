@@ -1,0 +1,37 @@
+{
+  "breaking_candidates": [],
+  "classes": [
+    "build",
+    "ci",
+    "source"
+  ],
+  "file_count": 3,
+  "files": [
+    {
+      "added": 1,
+      "binary": false,
+      "class": "source",
+      "path": "src/app.py",
+      "removed": 0
+    },
+    {
+      "added": 1,
+      "binary": false,
+      "class": "ci",
+      "path": ".github/workflows/ci.yml",
+      "removed": 0
+    },
+    {
+      "added": 1,
+      "binary": false,
+      "class": "build",
+      "path": "package.json",
+      "removed": 0
+    }
+  ],
+  "mixed_concerns": true,
+  "ok": true,
+  "scope_candidate": null,
+  "secret_findings": [],
+  "suggested_type": null
+}

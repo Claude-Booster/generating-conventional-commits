@@ -1,0 +1,6 @@
+feat(api)!: drop the v1 users endpoint
+
+Clients must move to /v2/users.
+
+BREAKING CHANGE: /v1/users now returns 410.
+Refs: #12

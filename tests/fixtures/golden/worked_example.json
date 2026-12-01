@@ -1,0 +1,36 @@
+{
+  "breaking_candidates": [],
+  "classes": [
+    "source",
+    "test"
+  ],
+  "file_count": 3,
+  "files": [
+    {
+      "added": 7,
+      "binary": false,
+      "class": "source",
+      "path": "src/auth/login.py",
+      "removed": 1
+    },
+    {
+      "added": 6,
+      "binary": false,
+      "class": "source",
+      "path": "src/auth/limits.py",
+      "removed": 0
+    },
+    {
+      "added": 6,
+      "binary": false,
+      "class": "test",
+      "path": "tests/auth/test_login.py",
+      "removed": 0
+    }
+  ],
+  "mixed_concerns": false,
+  "ok": true,
+  "scope_candidate": "auth",
+  "secret_findings": [],
+  "suggested_type": null
+}
