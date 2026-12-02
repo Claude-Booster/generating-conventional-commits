@@ -12,6 +12,8 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 FIX = os.path.join(HERE, "fixtures")
 SCRIPT = os.path.join(ROOT, "scripts", "cc_check.py")
 SKILL = os.path.join(ROOT, "SKILL.md")
+# Repository hardening files are repo tooling, not skill content; skipped at the top level only.
+REPO_INFRA = (".git", ".githooks", ".github", ".gitignore", "CLAUDE.md")
 
 
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -304,6 +306,9 @@ class HygieneTests(unittest.TestCase):
     def files(self):
         for base, dirs, names in os.walk(ROOT):
             dirs[:] = [d for d in dirs if d != "__pycache__"]
+            if os.path.abspath(base) == ROOT:
+                dirs[:] = [d for d in dirs if d not in REPO_INFRA]
+                names = [n for n in names if n not in REPO_INFRA]
             for n in names:
                 yield os.path.join(base, n)
 
@@ -319,6 +324,8 @@ class HygieneTests(unittest.TestCase):
 
     def test_no_pycache(self):
         for base, dirs, _ in os.walk(ROOT):
+            if os.path.abspath(base) == ROOT:
+                dirs[:] = [d for d in dirs if d not in REPO_INFRA]
             self.assertNotIn("__pycache__", dirs)
 
     def test_script_has_no_banned_apis(self):
